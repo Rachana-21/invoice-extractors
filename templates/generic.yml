@@ -1,0 +1,19 @@
+issuer: .*
+fields:
+  invoice_number:
+    - "invoice\s*(no\.|number|#)\s*[:\-]*\s*([A-Z0-9-]{4,})"
+    - "(ref(?:erence)?|document)\s*(no\.|#)?\s*[:\-]*\s*([A-Z0-9-]{4,})"
+  date:
+    - "(invoice\s*date|date|issued\s*on|bill\s*date)\s*[:\-]*\s*(\d{1,2}[\-/]\d{1,2}[\-/]\d{2,4}|\d{4}[\-/]\d{1,2}[\-/]\d{1,2})"
+  total:
+    - "(grand\s*total|amount\s*(?:due|payable)|balance\s*due|net\s*total)\s*[:\-]*\s*([$€£₹]|rs\.?|inr)?\s*(\d[\d,]*\.?\d{0,2})"
+  vendor:
+    - "^(?!\s*$).{3,}$"
+options:
+  currency: ANY
+keywords:
+  - invoice
+
+
+
+
